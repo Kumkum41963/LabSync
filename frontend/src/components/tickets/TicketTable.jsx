@@ -164,6 +164,7 @@ const TicketTable = ({ tickets = [], pagination, onPageChange }) => {
           isReassign={!!selectedTicket?.assignedModerator}
         />
       </div>
+      {/* <PaginationControls/> */}
     </div>
   );
 };
