@@ -22,8 +22,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors({
-  origin: process.env.LOCAL_APP_URL || process.env.PROD_APP_URL,  
-  credentials: true,                // required since you're using withCredentials
+  origin: [process.env.LOCAL_APP_URL, process.env.PROD_APP_URL].filter(Boolean),
+  credentials: true,
 }));
 app.use(express.json());
 
