@@ -45,7 +45,7 @@ const Tickets = () => {
         <TicketsHeader params={params} setParams={setParams} />
 
         {/* All Tickets */}
-        <TicketList tickets={tickets} />
+        <TicketList tickets={tickets}  />
 
         {/* UNCOMMENTED & WIRED UP */}
         <PaginationControls

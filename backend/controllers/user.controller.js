@@ -97,7 +97,7 @@ Login a new user
 */
 export const login = async (req, res) => {
   try {
-    console.log('req body', req.body)
+    console.log('req body recvd', req.body)
     const { email, password } = req.body;
 
     // Validate input
@@ -108,15 +108,20 @@ export const login = async (req, res) => {
     }
 
     // Find user
+    console.log('finding user with email:', email)
     const user = await User.findOne({ email });
+    console.log('user found:', user)
     if (!user) {
+      console.log('user not found with email:', email)
       return res.status(400).json({ message: "User not found" });
     }
 
     // Match the role
-    if (user.role !== req.body.role) {
-      return res.status(400).json({ message: "User not found" });
-    }
+    // console.log('checking role:')
+    // if (user.role !== req.body.role) {
+    //   console.log('role mismatch:', 'expected:', user.role, 'received:', req.role)
+    //   return res.status(400).json({ message: "User not found" });
+    // }
 
     // Compare passwords
     const isMatch = await bcrypt.compare(password, user.password);

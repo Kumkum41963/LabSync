@@ -14,8 +14,8 @@ export const AuthProvider = ({ children }) => {
   const [users, setUsers] = useState([]); // for a list of all users 
   const [isAuthenticated, setIsAuthenticated] = useState(!!currentUser);
 
-  console.log("[Auth] Current User: ", currentUser)
-  console.log("[Auth] Auth Status: ", isAuthenticated ? "Authenticated" : "Not Authenticated")
+  // console.log("[Auth] Current User: ", currentUser)
+  // console.log("[Auth] Auth Status: ", isAuthenticated ? "Authenticated" : "Not Authenticated")
 
   const saveSession = (data) => {
     // Use the new token if provided, otherwise stick with the one we have
@@ -40,12 +40,14 @@ export const AuthProvider = ({ children }) => {
     try {
       console.log("[Auth] Login start", formData);
       const res = await api.auth.login(formData);
+      console.log("[Auth] Login Data Sent", res.data);
       saveSession(res.data);
       console.log("[Auth] Login success", res.data);
     } catch (err) {
       if (err.respone) {
         const { status } = err.response
         if (status === 400 || status === 401) {
+          console.error("Invalid Credentials");
           alert("Invalid Credentials")
         }
       }
@@ -60,7 +62,7 @@ export const AuthProvider = ({ children }) => {
   const handleSignup = async (formData) => {
     setIsLoadingAuth(true)
     try {
-      console.log("[Auth] Login start", formData);
+      console.log("[Auth] Signup start", formData);
       const res = await api.auth.signup(formData);
       saveSession(res.data);
       console.log("[Auth] Signup success", res.data);
