@@ -3,7 +3,8 @@ import { storage } from './storage';
 
 // Abstracted axios instance with baseURL 
 const axiosInstance = axios.create({
-    baseURL: import.meta.env.VITE_BASE_URL || "http://localhost:3000/api" || import.meta.env.VITE_SERVER_URL,
+    // in js ye || aese kaam kre h ki jo pehle mil jaye vo truth hojae so idhr it works but cors mien put in arr. so ek ko dekhke dusre ko na udade 
+    baseURL: import.meta.env.VITE_BASE_URL || import.meta.env.VITE_SERVER_URL,
     withCredentials: true,
 });
 
