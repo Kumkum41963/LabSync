@@ -1,5 +1,5 @@
-import Ticket from "../models/Ticket.model.js";
-import User from "../models/User.model.js";
+import Ticket from "../models/ticket.model.js"
+import User from "../models/user.model.js";
 import {
     getTotalCountStats,
     getDistributionStats,
