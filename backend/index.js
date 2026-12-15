@@ -20,9 +20,12 @@ import { onTicketUpdated } from "./inngest/functions/on-ticket-update.js";
 const app = express();
 
 const PORT = process.env.PORT || 3000;
+const allowedOrigins = [process.env.LOCAL_APP_URL, process.env.PROD_APP_URL]
+  .filter(Boolean)
+  .map((origin) => origin.replace(/\/+$/, ""));
 
 app.use(cors({
-  origin: [process.env.LOCAL_APP_URL, process.env.PROD_APP_URL].filter(Boolean),
+  origin: allowedOrigins,
   credentials: true,
 }));
 app.use(express.json());

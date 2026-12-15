@@ -1,10 +1,12 @@
 import axios from 'axios'
 import { storage } from './storage';
 
-// Abstracted axios instance with baseURL 
+const baseURL = import.meta.env.PROD
+    ? import.meta.env.VITE_SERVER_URL || 'https://labsync-1xus.onrender.com/api'
+    : import.meta.env.VITE_BASE_URL || import.meta.env.VITE_SERVER_URL;
+
 const axiosInstance = axios.create({
-    // in js ye || aese kaam kre h ki jo pehle mil jaye vo truth hojae so idhr it works but cors mien put in arr. so ek ko dekhke dusre ko na udade 
-    baseURL: import.meta.env.VITE_BASE_URL || import.meta.env.VITE_SERVER_URL,
+    baseURL,
     withCredentials: true,
 });
 
