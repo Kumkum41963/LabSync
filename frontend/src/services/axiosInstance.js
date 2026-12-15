@@ -3,7 +3,7 @@ import { storage } from './storage';
 
 // Abstracted axios instance with baseURL 
 const axiosInstance = axios.create({
-    baseURL: import.meta.env.VITE_BASE_URL || "http://localhost:3000/api",
+    baseURL: import.meta.env.VITE_BASE_URL || "http://localhost:3000/api" || import.meta.env.VITE_SERVER_URL,
     withCredentials: true,
 });
 
