@@ -19,6 +19,11 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
     { label: "Settings", path: "/settings", icon: Settings },
   ];
 
+  const onLogoutClick = async () => {
+  await handleLogout();
+  navigate("/login", { replace: true });
+};
+
   // if (currentUser?.role === "admin") {
   //   menuItems.push({ label: "Admin", path: "/admin", icon: Shield });
   // }
@@ -84,7 +89,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
           )}
           <Button
             variant="outline"
-            onClick={handleLogout}
+            onClick={onLogoutClick}
             className={cn("w-full border-primary/20 text-primary hover:bg-primary/10", collapsed && "px-0")}
           >
             <LogOut className={cn("w-4 h-4", !collapsed && "mr-2")} />

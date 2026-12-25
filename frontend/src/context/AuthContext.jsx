@@ -79,45 +79,45 @@ export const AuthProvider = ({ children }) => {
     try {
       console.log("[Auth] Logout start");
       await api.auth.logout();
-      clearSession();
       console.log("[Auth] Logout success");
     } catch (error) {
       console.error("Logout failed:", error.message);
-      throw new Error(error.response?.data?.message || "Logout failed");
+    } finally {
+      clearSession();
     }
   };
 
   const handleUpdateRole = async (targetId, newRole) => {
-  try {
-    const res = await api.auth.updateRole(targetId, newRole);
-    const updatedUser = res.data.user;
+    try {
+      const res = await api.auth.updateRole(targetId, newRole);
+      const updatedUser = res.data.user;
 
-    console.log('Role update response:', updatedUser);
+      console.log('Role update response:', updatedUser);
 
-    // Forceful state update with String conversion (ID mismatch fix)
-    setUsers(prev =>
-      prev.map(u => {
-        const match = String(u.id || u._id) === String(targetId || updatedUser?._id);
-        return match ? { ...u, ...updatedUser, role: newRole } : u;
-      })
-    );
+      // Forceful state update with String conversion (ID mismatch fix)
+      setUsers(prev =>
+        prev.map(u => {
+          const match = String(u.id || u._id) === String(targetId || updatedUser?._id);
+          return match ? { ...u, ...updatedUser, role: newRole } : u;
+        })
+      );
 
-    // Current user state update
-    if (currentUser && String(currentUser.id || currentUser._id) === String(targetId)) {
-      setCurrentUser(prev => ({ ...prev, ...updatedUser, role: newRole }));
+      // Current user state update
+      if (currentUser && String(currentUser.id || currentUser._id) === String(targetId)) {
+        setCurrentUser(prev => ({ ...prev, ...updatedUser, role: newRole }));
+      }
+
+      // Session save
+      if (typeof saveSession === 'function') {
+        saveSession({ user: updatedUser });
+      }
+
+      return res.data;
+    } catch (err) {
+      console.log('Error in updating role:', err.message);
+      throw err;
     }
-
-    // Session save
-    if (typeof saveSession === 'function') {
-      saveSession({ user: updatedUser });
-    }
-
-    return res.data;
-  } catch (err) {
-    console.log('Error in updating role:', err.message);
-    throw err;
-  }
-};
+  };
 
   const handleUpdateSkills = async (targetId, newSkills = []) => {
     try {

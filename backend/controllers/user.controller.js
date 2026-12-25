@@ -125,6 +125,7 @@ export const login = async (req, res) => {
 
     // Compare passwords
     const isMatch = await bcrypt.compare(password, user.password);
+    console.log('password match result:', isMatch)
     if (!isMatch)
       return res.status(400).json({ message: "Invalid credentials" });
 
