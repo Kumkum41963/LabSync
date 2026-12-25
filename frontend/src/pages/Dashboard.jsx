@@ -27,7 +27,7 @@ export default function Dashboard() {
     }
   }, [getTickets]);
 
-  if (loading && tickets.length === 0) {
+  if (loading === false && tickets.length === 0) {
     return (
       <div className="flex items-center justify-center min-h-[400px] text-muted-foreground text-sm">
         Loading dashboard metrics...

@@ -19,6 +19,7 @@ export const TicketsProvider = ({ children }) => {
       return { success: false, message: "User not logged in", data: null };
     }
 
+    // ticket fetching has started so we set loading true till we are done loading
     setLoading(true);
 
     try {
