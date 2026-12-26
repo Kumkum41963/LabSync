@@ -3,7 +3,7 @@ import { SYSTEM_PROMPT, buildUserPrompt } from "../utils/prompts.js";
 
 export const analyzeTicket = async (ticket) => {
   console.log("!!! analyzeTicket started !!!");
-  console.log('AI API key:', process.env.GEMINI_API_KEY)
+  // console.log('AI API key:', process.env.GEMINI_API_KEY)
 
   // Create the agent 
   const agent = createAgent({
@@ -16,6 +16,7 @@ export const analyzeTicket = async (ticket) => {
   });
 
   try {
+    console.log("Calling agent to process ticket:", ticket._id.toString())
     // Build the response from the agent and parse accordingly
     const response = await agent.run(buildUserPrompt(ticket));
 
