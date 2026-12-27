@@ -23,6 +23,14 @@ axiosInstance.interceptors.request.use((config) => {
         config.headers["x-user-role"] = role;
     }
 
+    if (config.params) {
+        config.params = Object.fromEntries(
+            Object.entries(config.params).filter(
+                ([_, value]) => value !== "" && value != null
+            )
+        );
+    }
+
     return config
 })
 

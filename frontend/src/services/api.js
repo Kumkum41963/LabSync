@@ -16,7 +16,7 @@ export const api = {
         getUserById: (userId) => axiosInstance.get(`/auth/${userId}/user`)
     },
     tickets: {
-        getAllTickets: () => axiosInstance.get("/tickets"),
+        getAllTickets: (params = {}) => axiosInstance.get("/tickets", { params }),
         getTicketById: (id) => axiosInstance.get(`/tickets/${id}`),
         delete: (id) => axiosInstance.delete(`/tickets/${id}`),
         update: (id, data) => axiosInstance.put(`/tickets/${id}`, data),
