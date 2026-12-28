@@ -115,3 +115,6 @@ React Client (Vercel)
    └── Async Events ───────────────► Inngest Cloud ──► Gemini API
                                        ├── Workflow A: AI Ticket Triage
                                        └── Workflow B: Moderator Scoring & Suggestions
+
+---
+Current Phase: In pilot testing
