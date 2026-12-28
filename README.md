@@ -1,6 +1,11 @@
 # LabSync: AI-Streamlined Lab Support
 
+![Status](https://img.shields.io/badge/Status-Pitching%20for%20Pilot%20Testing-0ea5e9?style=for-the-badge)
+
 A full-stack, AI-powered ticketing, inventory routing, and TA/moderator allocation platform built to bring order to academic embedded systems and IoT labs.
+
+> **Current Phase:** **In Pilot Testing (Pitching to Faculty)**  
+> LabSync is deployed and live in production, currently being pitched to professors and lab coordinators for real-world pilot testing inside the **Design and Innovation Center (Embedded Systems & IoT Lab)**.
 
 ---
 
@@ -24,6 +29,20 @@ Before LabSync, everything was handled manually through scattered messages, verb
 - **Gemini AI + Inngest** asynchronously analyze every new ticket behind the scenes—generating summaries, helpful notes, required skills, and priority levels without slowing down submission.
 - **Lab Assistants & Admins** get ranked moderator suggestions based on skill match and current workload, plus a real-time analytics dashboard powered by MongoDB aggregations.
 - By removing manual triage and routing bottlenecks, LabSync cuts query resolution overhead by over **60%**.
+
+---
+
+## Current Phase: Pilot Testing
+
+LabSync is actively ready for **faculty review and lab pilot deployment**. The goal of the pilot is to test the platform with real student queries, lab assistants, and moderators over a controlled academic cycle and gather feedback before broader rollout.
+
+| Milestone | Status |
+| :--- | :--- |
+| Full-stack platform (Auth, RBAC, Tickets, Comments, Pagination) | Complete |
+| AI Ticket Triage & Moderator Suggestion Workflows (Gemini + Inngest) | Complete |
+| Role-Scoped Server-Side Analytics Dashboard (MongoDB `$facet`) | Complete |
+| Live Production Deployment (Vercel + Render + Inngest Cloud) | Live |
+| **Faculty Pitch & Lab Pilot Testing** | **In Progress** |
 
 ---
 
@@ -115,6 +134,3 @@ React Client (Vercel)
    └── Async Events ───────────────► Inngest Cloud ──► Gemini API
                                        ├── Workflow A: AI Ticket Triage
                                        └── Workflow B: Moderator Scoring & Suggestions
-
----
-Current Phase: In pilot testing
