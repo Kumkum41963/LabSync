@@ -26,6 +26,9 @@ export const api = {
         updateTicketByModerator: (id, data) => axiosInstance.patch(`/tickets/${id}/moderator-update`, data),
         getSuggestedModerators: (id) => axiosInstance.get(`/tickets/${id}/suggested-moderators`),
     },
+    dashboard: {
+        getStats: () => axiosInstance.get("/dashboard"),
+    },
     comments: {
         getByTicket: (ticketId) => axiosInstance.get(`/tickets/${ticketId}/comments`),
         create: (ticketId, text) => axiosInstance.post(`/tickets/${ticketId}/comments`, { text }),
